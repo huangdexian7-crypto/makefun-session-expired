@@ -1,8 +1,19 @@
-import os
+"""Session-expired message, one line only."""
 
-LINE = 'Your session expired for your security, which is also why your half-written masterpiece now belongs to the void.'
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
-print(LINE)
+NOTICE = (
+    "Your session expired for your security, which is also why your "
+    "half-written masterpiece now belongs to the void."
+)
+
+
+def emit() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(NOTICE + "\n", encoding="utf-8")
+    print(NOTICE)
+
+
+if __name__ == "__main__":
+    emit()
